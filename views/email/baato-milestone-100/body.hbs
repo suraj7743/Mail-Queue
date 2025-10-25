@@ -1,0 +1,95 @@
+<!-- prettier-ignore -->
+<div style="margin:0;padding:24px 0;background:#f4f6f8;color:#24323d;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td align="center">
+        <!-- CARD -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="640"
+               style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;
+               box-shadow:0 2px 10px rgba(18,38,63,.06);">
+
+          <!-- TOP / BANNER -->
+          <tr>
+            <td style="padding:0;background:#eaf3f1;">
+              <img src="{{logoUrl}}" alt="{{brand}} Banner" width="640"
+                   style="display:block;width:100%;max-width:640px;border:0;"/>
+            </td>
+          </tr>
+
+          <!-- GREETING -->
+          <tr>
+            <td align="center"
+                style="padding:22px 24px 6px;font-family:Inter,Segoe UI,Arial,sans-serif;">
+              <div style="font-size:20px;line-height:28px;font-weight:700;color:#167d6b;">
+                Hi {{default firstName "there"}},
+              </div>
+            </td>
+          </tr>
+
+          <!-- MILESTONE MESSAGE -->
+          <tr>
+            <td style="padding:8px 28px 6px;font-family:Inter,Segoe UI,Arial,sans-serif;
+                       color:#44545f;font-size:14px;line-height:22px;">
+              You’ve officially made <strong>{{contributionsCount}}</strong> contributions to {{brand}}, an incredible achievement! 🎉
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:2px 28px 6px;font-family:Inter,Segoe UI,Arial,sans-serif;
+                       color:#44545f;font-size:14px;line-height:22px;">
+              Your dedication to improving the map has made a lasting impact on our platform and the community that depends on it.
+              We’re incredibly grateful for your time, effort, and care in making {{brand}} better.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:2px 28px 6px;font-family:Inter,Segoe UI,Arial,sans-serif;
+                       color:#44545f;font-size:14px;line-height:22px;">
+              Here’s to everything you’ve helped build. This is a milestone worth celebrating, and a stepping stone to much more. 🌍
+            </td>
+          </tr>
+
+          <!-- BADGE / ACHIEVEMENT HIGHLIGHT -->
+          <tr>
+            <td align="center" style="padding:10px 24px 6px;">
+              <div style="display:inline-block;background:#eaf3f1;color:#167d6b;
+                          border-radius:999px;padding:8px 14px;
+                          font-family:Inter,Segoe UI,Arial,sans-serif;
+                          font-size:13px;font-weight:700;">
+                🎉 {{contributionsCount}} Contributions
+              </div>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="padding:16px 24px 18px;">
+              {{> btn url=(default ctaUrl "https://maps.baato.io/contributions")
+                      text=(default ctaText "View My Contributions")}}
+            </td>
+          </tr>
+
+          <!-- SIGNOFF -->
+          <tr>
+            <td style="padding:0 28px 22px;font-family:Inter,Segoe UI,Arial,sans-serif;
+                       color:#44545f;font-size:14px;line-height:22px;">
+              Warm regards,<br/>
+              <strong>{{brand}} Team</strong>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="padding:16px 24px 26px;text-align:center;background:#f7faf9;">
+              <div style="font-family:Inter,Segoe UI,Arial,sans-serif;
+                          color:#6a7b86;font-size:12px;line-height:18px;">
+                Need help? <a href="mailto:{{supportEmail}}"
+                style="color:#167d6b;text-decoration:none;">{{supportEmail}}</a><br/>
+                © {{year}} {{brand}} — All rights reserved.
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>

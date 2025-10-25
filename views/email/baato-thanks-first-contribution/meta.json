@@ -1,0 +1,84 @@
+{
+  "name": "Baato Thanks (First Contribution)",
+  "description": "Thank-you email when a user makes their first contribution to Baato Maps, with optional details about what they contributed.",
+  "subject": "🎉 Thanks for Your First Contribution to {{brand}}!",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo URL"
+    },
+    {
+      "key": "contributionType",
+      "required": false,
+      "default": null,
+      "desc": "Type of contribution (e.g., Added place, Reported issue)"
+    },
+    {
+      "key": "contributionDetail",
+      "required": false,
+      "default": null,
+      "desc": "Optional detail about the contribution"
+    },
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://maps.baato.io",
+      "desc": "CTA button URL"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Explore Baato Maps",
+      "desc": "CTA button label"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "baatomaps@gmail.com",
+      "desc": "Support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "contributionType": "Added Place",
+    "contributionDetail": "Himalayan Cafe, Thamel, Kathmandu",
+    "ctaUrl": "https://maps.baato.io/contributions",
+    "ctaText": "View My Contributions"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "surajchapagain7743@gmail.com",
+    "templateName": "baato-thanks-first-contribution",
+    "variables": {
+      "firstName": "Suraj",
+      "brand": "Baato Maps",
+      "contributionType": "Added Place",
+      "contributionDetail": "Himalayan Cafe, Thamel, Kathmandu",
+      "ctaUrl": "https://maps.baato.io/contributions",
+      "ctaText": "View My Contributions",
+      "supportEmail": "baatomaps@gmail.com",
+      "year": 2025
+    }
+  }
+}

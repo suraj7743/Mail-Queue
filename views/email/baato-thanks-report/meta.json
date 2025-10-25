@@ -1,0 +1,91 @@
+{
+  "name": "Baato Thanks (Report)",
+  "description": "Thank-you email after a user submits a map issue/report, with optional points and deep-link CTA.",
+  "subject": "🚦 Thank you for helping improve {{brand}}!",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo URL"
+    },
+    {
+      "key": "pointsEarned",
+      "required": false,
+      "default": null,
+      "desc": "Points awarded for this report"
+    },
+    {
+      "key": "reportType",
+      "required": false,
+      "default": null,
+      "desc": "Type of reported issue (e.g., Road closure)"
+    },
+    {
+      "key": "reportLocation",
+      "required": false,
+      "default": null,
+      "desc": "Location text of the report"
+    },
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://maps.baato.io",
+      "desc": "CTA link to open Baato"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Open Baato Maps",
+      "desc": "CTA button label"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "baatomaps@gmail.com",
+      "desc": "Support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "pointsEarned": 10,
+    "reportType": "road closure",
+    "reportLocation": "Kalanki, Kathmandu",
+    "ctaUrl": "https://maps.baato.io"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "surajchapagain7743@gmail.com",
+    "templateName": "baato-thanks-report",
+    "variables": {
+      "firstName": "Suraj",
+      "brand": "Baato Maps",
+      "pointsEarned": 10,
+      "reportType": "road closure",
+      "reportLocation": "Kalanki, Kathmandu",
+      "ctaUrl": "https://maps.baato.io",
+      "ctaText": "Open Baato Maps",
+      "supportEmail": "baatomaps@gmail.com",
+      "year": 2025
+    }
+  }
+}

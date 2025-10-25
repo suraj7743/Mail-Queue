@@ -1,0 +1,74 @@
+{
+  "name": "Baato Offer",
+  "description": "Promo with banner, value props, two CTAs, and footer (light theme).",
+  "subject": "Baato Maps — Your first 250K API requests on us",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name for personalization"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in copy and footer"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo image URL"
+    },
+    {
+      "key": "ctaUrl",
+      "required": true,
+      "default": null,
+      "desc": "Primary CTA link (required)"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Learn more →",
+      "desc": "Primary CTA text"
+    },
+    {
+      "key": "ctaUrlSecondary",
+      "required": false,
+      "default": "{{ctaUrl}}",
+      "desc": "Secondary CTA link (defaults to primary)"
+    },
+    {
+      "key": "ctaTextSecondary",
+      "required": false,
+      "default": "Secure Your 250K Credit",
+      "desc": "Secondary CTA text"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Footer support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Baato Maps — Your first 250K API requests on us",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "ctaUrl": "https://baato.io/",
+    "ctaText": "Learn more →",
+    "ctaUrlSecondary": "https://baato.io/contact",
+    "ctaTextSecondary": "Secure Your 250K Credit"
+  }
+}

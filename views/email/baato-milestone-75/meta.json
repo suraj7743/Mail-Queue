@@ -1,0 +1,79 @@
+{
+  "name": "Baato Milestone (75 Contributions)",
+  "description": "Milestone email for users reaching 75 contributions (dynamic count supported).",
+  "subject": "{{contributionsCount}} Contributions and Counting, You're a Star Contributor! 🏆",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's name"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo URL"
+    },
+
+    {
+      "key": "contributionsCount",
+      "required": false,
+      "default": 75,
+      "desc": "Milestone number (e.g., 75)"
+    },
+
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://maps.baato.io/contributions",
+      "desc": "CTA button URL"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "View My Contributions",
+      "desc": "CTA button label"
+    },
+
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "baatomaps@gmail.com",
+      "desc": "Support email"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "contributionsCount": 75,
+    "ctaUrl": "https://maps.baato.io/contributions",
+    "ctaText": "View My Contributions"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "surajchapagain7743@gmail.com",
+    "templateName": "baato-milestone-75",
+    "variables": {
+      "firstName": "Suraj",
+      "brand": "Baato Maps",
+      "contributionsCount": 75,
+      "ctaUrl": "https://maps.baato.io/contributions",
+      "ctaText": "View My Contributions",
+      "supportEmail": "baatomaps@gmail.com",
+      "year": 2025
+    }
+  }
+}

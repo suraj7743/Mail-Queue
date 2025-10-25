@@ -1,0 +1,115 @@
+{
+  "name": "Baato Billing",
+  "description": "Monthly usage summary email with API breakdown, invoice attachment, and dashboard CTA.",
+  "subject": "Your Baato Maps API Usage & Invoice for {{billingMonth}}",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in copy and footer"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo image URL"
+    },
+    {
+      "key": "billingMonth",
+      "required": true,
+      "default": null,
+      "desc": "Month of billing (e.g., January)"
+    },
+    {
+      "key": "billingYear",
+      "required": true,
+      "default": null,
+      "desc": "Billing year (e.g., 2025)"
+    },
+    {
+      "key": "totalApiHits",
+      "required": true,
+      "default": null,
+      "desc": "Total number of API requests in the billing period"
+    },
+    {
+      "key": "apiUsage",
+      "required": false,
+      "default": [],
+      "desc": "List of API usage details [{ api: string, hits: number }]"
+    },
+    {
+      "key": "dueDate",
+      "required": true,
+      "default": null,
+      "desc": "Payment due date"
+    },
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://dashboard.baato.io/billing",
+      "desc": "CTA button link"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "View Dashboard",
+      "desc": "CTA button text"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Footer support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Your Baato Maps API Usage & Invoice for {{billingMonth}}",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "billingMonth": "January",
+    "billingYear": "2025",
+    "totalApiHits": 24500,
+    "apiUsage": [
+      { "api": "Directions API", "hits": 9200 },
+      { "api": "Geocoding API", "hits": 7800 },
+      { "api": "Search API", "hits": 5500 }
+    ],
+    "dueDate": "2025-02-15",
+    "ctaUrl": "https://dashboard.baato.io/billing"
+  },
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "suraj@example.com",
+    "templateName": "baato-billing",
+    "variables": {
+      "firstName": "Suraj",
+      "billingMonth": "January",
+      "billingYear": "2025",
+      "totalApiHits": "24500",
+      "apiUsage": [
+        { "api": "Directions API", "hits": "9200" },
+        { "api": "Geocoding API", "hits": "7800" },
+        { "api": "Search API", "hits": "5500" }
+      ],
+      "dueDate": "2025-02-15"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  # comment this part for now .. to run locally ..
+  app:
+    container_name: email-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - redis
+    command: yarn start:dev
+
+  redis:
+    image: redis:7
+    container_name: bullmq-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:

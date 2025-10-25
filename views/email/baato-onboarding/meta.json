@@ -1,0 +1,28 @@
+{
+  "name": "Baato Onboarding",
+  "required": ["firstName"],
+  "defaults": {
+    "brand": "Baato Maps",
+    "logoUrl": "https://res.cloudinary.com/demo/image/upload/baato-banner.png",
+    "ctaUrl": "https://baato.io/",
+    "ctaText": "Explore Baato",
+    "supportEmail": "baatomaps@gmail.com",
+    "year": 2025
+  },
+  "description": "Onboarding email to introduce Baato Maps features and encourage contributions.",
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "surajchapagain7743@gmail.com",
+    "templateName": "baato-onboarding",
+    "variables": {
+      "firstName": "Suraj",
+      "brand": "Baato Maps",
+      "logoUrl": "https://res.cloudinary.com/demo/image/upload/baato-banner.png",
+      "ctaUrl": "https://baato.io/",
+      "ctaText": "Explore Baato",
+      "supportEmail": "baatomaps@gmail.com",
+      "year": 2025
+    }
+  }
+}

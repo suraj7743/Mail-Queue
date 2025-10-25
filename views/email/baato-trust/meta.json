@@ -1,0 +1,70 @@
+{
+  "name": "Baato Trust",
+  "description": "Promotional email showcasing Baato's reliability, features, and success metrics.",
+  "subject": "Why businesses in Nepal trust Baato Maps",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in copy and footer"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo image URL"
+    },
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://baato.io/",
+      "desc": "Primary CTA button link"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Learn More About Baato",
+      "desc": "Primary CTA button text"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Footer support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Why businesses in Nepal trust Baato Maps",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "ctaUrl": "https://baato.io/",
+    "ctaText": "Learn More About Baato"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "suraj@example.com",
+    "templateName": "baato-trust",
+    "variables": {
+      "firstName": "Suraj",
+      "ctaUrl": "https://baato.io/"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "Baato Verify Email",
+  "description": "Light themed verification email with banner and single CTA.",
+  "subject": "Please verify your email to start using Baato Maps",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in copy and footer"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo image URL"
+    },
+    {
+      "key": "verifyUrl",
+      "required": true,
+      "default": null,
+      "desc": "Verification link the button should open"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Verify My Email",
+      "desc": "Button text"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Footer support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Please verify your email to start using Baato Maps",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "verifyUrl": "https://baato.io/verify?token=abc123",
+    "ctaText": "Verify My Email"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "suraj@example.com",
+    "templateName": "baato-verify",
+    "variables": {
+      "firstName": "Suraj",
+      "verifyUrl": "https://baato.io/verify?token=abc123"
+    }
+  }
+}

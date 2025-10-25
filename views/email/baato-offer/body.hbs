@@ -1,0 +1,109 @@
+<!-- prettier-ignore -->
+<div style="margin:0;padding:24px 0;background:#f4f6f8;color:#24323d;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+      <td align="center">
+        <!-- CARD -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="640" style="max-width:640px;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(18,38,63,.06);">
+          
+          <!-- TOP BANNER / LOGO -->
+          <tr>
+            <td style="padding:0;background:#eaf3f1;">
+              <img src="{{logoUrl}}" alt="{{brand}} Banner" width="640"
+                   style="display:block;width:100%;max-width:640px;border:0;"/>
+            </td>
+          </tr>
+
+          <!-- TITLE -->
+          <tr>
+            <td align="center" style="padding:22px 24px 6px;font-family:Inter,Segoe UI,Arial,sans-serif;">
+              <div style="font-size:20px;line-height:28px;font-weight:700;color:#167d6b;">
+                Namaste {{default firstName "Baato Community"}}!
+              </div>
+            </td>
+          </tr>
+
+          <!-- INTRO COPY -->
+          <tr>
+            <td style="padding:10px 28px 6px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#44545f;font-size:14px;line-height:22px;">
+              At {{brand}}, the entire team is dedicated to make Baato the #1 Map service provider in Nepal and we’re taking huge strides to improve Nepal’s mobility (consequently increasing economic activity). {{brand}} aims to make the process of getting to your destination easy, efficient, and hassle-free.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 14px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#44545f;font-size:14px;line-height:22px;">
+              Imagine a world where <strong>YOU</strong> have the power to shape and improve the maps you navigate daily. With the highly successful launch of Baato Maps mobile app (40K+ downloads), we’re building a loyal user base that actively contributes to the continuous improvement of our maps — making our data richer &amp; more sustainable.
+            </td>
+          </tr>
+
+          <!-- CTA 1 -->
+          <tr>
+            <td align="center" style="padding:6px 24px 18px;">
+              {{> btn url=ctaUrl text=(default ctaText "Learn more →")}}
+            </td>
+          </tr>
+
+          <!-- SECTION DIVIDER -->
+          <tr>
+            <td style="padding:4px 28px 0;">
+              <hr style="border:0;border-top:1px solid #e6edef;margin:0;">
+            </td>
+          </tr>
+
+          <!-- VALUE SECTION -->
+          <tr>
+            <td style="padding:16px 28px 8px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#24323d;font-size:15px;line-height:22px;font-weight:700;">
+              Considering switching to Baato Maps?
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 10px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#44545f;font-size:14px;line-height:22px;">
+              {{brand}} is Nepal's leading map service provider. With pricing up to 60% cheaper than existing alternatives and VAT bills for simple tax reporting, {{brand}} is an ideal local alternative for your map-based solution.
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 28px 8px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#44545f;font-size:14px;line-height:22px;">
+              Adding to the incredible value proposition, here’s a gift if you act now:
+            </td>
+          </tr>
+
+          <!-- OFFER CALLOUT -->
+          <tr>
+            <td align="center" style="padding:4px 24px 2px;">
+              <div style="font-size:16px;line-height:24px;color:#0f433b;font-weight:700;">
+                YOUR FIRST 250,000 API REQUESTS ON US
+              </div>
+              <div style="color:#5a6b76;font-size:13px;line-height:20px;margin-top:4px;max-width:520px;">
+                Yes, you read that right. Contact us now using the form below and secure credit for your business’ first 250,000 API requests completely free!
+              </div>
+            </td>
+          </tr>
+
+          <!-- CTA 2 -->
+          <tr>
+            <td align="center" style="padding:12px 24px 22px;">
+              {{> btn url=(default ctaUrlSecondary ctaUrl) text=(default ctaTextSecondary "Secure Your 250K Credit")}}
+            </td>
+          </tr>
+
+          <!-- OUTRO -->
+          <tr>
+            <td style="padding:0 28px 22px;font-family:Inter,Segoe UI,Arial,sans-serif;color:#44545f;font-size:14px;line-height:22px;">
+              We express our gratitude and pledge to deliver unparalleled service, surpassing all other companies in Nepal.
+            </td>
+          </tr>
+
+          <!-- FOOTER (light) -->
+          <tr>
+            <td style="padding:16px 24px 26px;text-align:center;background:#f7faf9;">
+              <div style="font-family:Inter,Segoe UI,Arial,sans-serif;color:#6a7b86;font-size:12px;line-height:18px;">
+                Need help? <a href="mailto:{{supportEmail}}" style="color:#167d6b;text-decoration:none;">{{supportEmail}}</a><br/>
+                © {{year}} {{brand}} — All rights reserved.
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>

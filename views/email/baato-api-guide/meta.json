@@ -1,0 +1,100 @@
+{
+  "name": "Baato API Guide",
+  "description": "Integration guide email with banner, instructions, docs link, apps links, and CTA.",
+  "subject": "Start exploring Nepal with Baato Maps APIs",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in copy and footer"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo image URL"
+    },
+    {
+      "key": "dashboardUrl",
+      "required": true,
+      "default": "https://dashboard.baato.io",
+      "desc": "Link to user's dashboard to get API token"
+    },
+    {
+      "key": "docsUrl",
+      "required": true,
+      "default": "https://docs.baato.io",
+      "desc": "Baato API documentation link"
+    },
+    {
+      "key": "webAppUrl",
+      "required": false,
+      "default": "https://maps.baato.io",
+      "desc": "Baato web app link"
+    },
+    {
+      "key": "mobileAppUrl",
+      "required": false,
+      "default": "https://maps.baato.io/navigate/",
+      "desc": "Baato mobile app link"
+    },
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "{{docsUrl}}",
+      "desc": "CTA button link (defaults to docs)"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Start Exploring APIs",
+      "desc": "CTA button text"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Footer support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Start exploring Nepal with Baato Maps APIs",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "dashboardUrl": "https://dashboard.baato.io",
+    "docsUrl": "https://docs.baato.io",
+    "webAppUrl": "https://maps.baato.io",
+    "mobileAppUrl": "https://maps.baato.io/navigate/",
+    "ctaText": "Start Exploring APIs"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "suraj@example.com",
+    "templateName": "baato-api-guide",
+    "variables": {
+      "firstName": "Suraj",
+      "dashboardUrl": "https://dashboard.baato.io",
+      "docsUrl": "https://docs.baato.io",
+      "webAppUrl": "https://maps.baato.io",
+      "mobileAppUrl": "https://maps.baato.io/navigate/"
+    }
+  }
+}

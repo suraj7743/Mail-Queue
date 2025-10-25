@@ -1,0 +1,70 @@
+{
+  "name": "Baato Welcome",
+  "description": "Light themed welcome email with banner, intro and single CTA.",
+  "subject": "Welcome to Baato Maps 🚀",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name shown in greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in copy and footer"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo image URL"
+    },
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://baato.io/",
+      "desc": "Primary CTA link"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Explore Baato →",
+      "desc": "Primary CTA text"
+    },
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Footer support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Welcome to Baato Maps 🚀",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "ctaUrl": "https://baato.io/",
+    "ctaText": "Explore Baato →"
+  },
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "suraj@example.com",
+    "templateName": "baato-welcome",
+    "variables": {
+      "firstName": "Suraj",
+      "ctaUrl": "https://baato.io/",
+      "ctaText": "Explore Baato →"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "Baato Payment Reminder",
+  "description": "Gentle payment reminder email with optional invoice attachment and link.",
+  "subject": "Reminder: Payment for Your Baato Maps Invoice",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient's first name"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name used in email"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner logo URL"
+    },
+    {
+      "key": "billingMonth",
+      "required": true,
+      "default": null,
+      "desc": "Invoice billing month"
+    },
+    {
+      "key": "billingYear",
+      "required": true,
+      "default": null,
+      "desc": "Invoice billing year"
+    },
+
+    {
+      "key": "invoiceName",
+      "required": false,
+      "default": null,
+      "desc": "Name of attached invoice file"
+    },
+    {
+      "key": "invoiceUrl",
+      "required": false,
+      "default": null,
+      "desc": "Optional public URL to view invoice online"
+    },
+    {
+      "key": "invoiceBtnText",
+      "required": false,
+      "default": "View Invoice Online",
+      "desc": "Text for invoice button"
+    },
+
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://dashboard.baato.io/billing",
+      "desc": "Dashboard link"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "View Your Billing Dashboard",
+      "desc": "Dashboard button text"
+    },
+
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "support@baato.io",
+      "desc": "Support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    },
+    {
+      "key": "subject",
+      "required": false,
+      "default": "Reminder: Payment for Your Baato Maps Invoice",
+      "desc": "Optional subject override"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "billingMonth": "January",
+    "billingYear": "2025",
+    "invoiceName": "Invoice-Suraj-Jan-2025.pdf",
+    "invoiceUrl": "https://cdn.baato.io/invoices/Invoice-Suraj-Jan-2025.pdf"
+  },
+
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "suraj@example.com",
+    "templateName": "baato-payment-reminder",
+    "variables": {
+      "firstName": "Suraj",
+      "billingMonth": "January",
+      "billingYear": "2025",
+      "ctaUrl": "https://dashboard.baato.io/billing",
+      "invoiceName": "Invoice-Suraj-Jan-2025.pdf",
+      "invoiceUrl": "https://cdn.baato.io/invoices/Invoice-Suraj-Jan-2025.pdf"
+    }
+  }
+}

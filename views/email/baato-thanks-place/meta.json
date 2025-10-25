@@ -1,0 +1,109 @@
+{
+  "name": "Baato Thanks (Add Place)",
+  "description": "Thank-you email after a user adds a new place, with optional points and a deep link to the contributed place.",
+  "subject": "🎉 Thank you for helping improve {{brand}}!",
+  "body": [
+    {
+      "key": "firstName",
+      "required": false,
+      "default": "{{recipientName}}",
+      "desc": "Recipient name for greeting"
+    },
+    {
+      "key": "brand",
+      "required": false,
+      "default": "Baato Maps",
+      "desc": "Brand name"
+    },
+    {
+      "key": "logoUrl",
+      "required": false,
+      "default": "{{globals.logoUrl}}",
+      "desc": "Top banner/logo URL"
+    },
+
+    {
+      "key": "placeName",
+      "required": false,
+      "default": null,
+      "desc": "Name of the place the user added"
+    },
+    {
+      "key": "placeCategory",
+      "required": false,
+      "default": null,
+      "desc": "Category/type of the place (e.g., Cafe)"
+    },
+    {
+      "key": "placeLocation",
+      "required": false,
+      "default": null,
+      "desc": "City/area of the place"
+    },
+    {
+      "key": "placeUrl",
+      "required": false,
+      "default": null,
+      "desc": "Deep link to the place on Baato (if available)"
+    },
+
+    {
+      "key": "pointsEarned",
+      "required": false,
+      "default": null,
+      "desc": "Points awarded for this contribution"
+    },
+
+    {
+      "key": "ctaUrl",
+      "required": false,
+      "default": "https://maps.baato.io",
+      "desc": "Fallback CTA link if placeUrl is not provided"
+    },
+    {
+      "key": "ctaText",
+      "required": false,
+      "default": "Open Baato Maps",
+      "desc": "CTA button label"
+    },
+
+    {
+      "key": "supportEmail",
+      "required": false,
+      "default": "baatomaps@gmail.com",
+      "desc": "Support contact"
+    },
+    {
+      "key": "year",
+      "required": false,
+      "default": "2025",
+      "desc": "Footer year"
+    }
+  ],
+  "example": {
+    "firstName": "Suraj",
+    "placeName": "Himalayan Cafe",
+    "placeCategory": "Cafe",
+    "placeLocation": "Thamel, Kathmandu",
+    "placeUrl": "https://maps.baato.io/place/abc123",
+    "pointsEarned": 15,
+    "ctaText": "View Your Place"
+  },
+  "bodyTest": {
+    "recipientName": "Suraj",
+    "recipientEmail": "surajchapagain7743@gmail.com",
+    "templateName": "baato-thanks-place",
+    "variables": {
+      "firstName": "Suraj",
+      "brand": "Baato Maps",
+      "placeName": "Himalayan Cafe",
+      "placeCategory": "Cafe",
+      "placeLocation": "Thamel, Kathmandu",
+      "placeUrl": "https://maps.baato.io/place/abc123",
+      "pointsEarned": 15,
+      "ctaText": "View Your Place",
+      "supportEmail": "baatomaps@gmail.com",
+      "year": 2025
+    }
+  }
+}
