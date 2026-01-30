@@ -2,29 +2,56 @@ version: '3.8'
 
 services:
   # comment this part for now .. to run locally ..
-  app:
-    container_name: email-service
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - '3000:3000'
-    env_file:
-      - .env
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
-    depends_on:
-      - redis
-    command: yarn start:dev
+  # app:
+  #   container_name: email-service
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   ports:
+  #     - '3000:3000'
+  #   env_file:
+  #     - .env
+  #   volumes:
+  #     - .:/usr/src/app
+  #     - /usr/src/app/node_modules
+  #   depends_on:
+  #     - redis
+  #   networks:
+  #     - baato-mailer
+  #   command: yarn start:dev
 
+  db:
+    image: postgres:13
+    container_name: sms_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: sms_db
+    ports:
+      - '6667:5432'
+    volumes:
+      - sms_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d sms_db']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks:
+      - baato-mailer
   redis:
     image: redis:7
     container_name: bullmq-redis
     ports:
-      - '6379:6379'
+      - '6666:6379'
     volumes:
       - redis_data:/data
+    networks:
+      - baato-mailer
 
 volumes:
   redis_data:
+  sms_pgdata:
+
+networks:
+  baato-mailer:
+    driver: bridge

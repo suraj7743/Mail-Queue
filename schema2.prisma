@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  moduleFormat    = "cjs"
+
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SmsStatus {
+  QUEUED
+  SENDING
+  SENT
+  FAILED
+}
+
+enum SmsKind {
+  OTP
+  TEXT
+}
+
+enum SmsProvider {
+  SPARROW
+}
+
+model SmsBatch {
+  id              String      @id @default(uuid()) @db.Uuid
+  clientId        String
+  kind            SmsKind     @default(OTP)
+  purpose         String
+  template        String?
+  requestId       String?     // idempotency from caller (optional)
+  totalRecipients Int
+  createdAt       DateTime    @default(now())
+
+  messages        SmsMessage[]
+
+  @@index([clientId, createdAt(sort: Desc)])
+  @@unique([clientId, requestId], map: "ux_sms_batches_client_request")
+}
+
+model SmsMessage {
+  id                String      @id @default(uuid()) @db.Uuid  // messageId you generate
+  batchId           String?     @db.Uuid
+  batch             SmsBatch?   @relation(fields: [batchId], references: [id], onDelete: SetNull)
+
+  clientId          String
+  toPhone           String
+  kind              SmsKind
+  purpose           String
+  template          String?
+  requestId         String?     // optional idempotency per message
+
+  status            SmsStatus   @default(QUEUED)
+
+  provider          SmsProvider @default(SPARROW)
+  providerMessageId String?
+  providerResponse  Json?
+  errorMessage      String?
+
+  otpRef            String?     @db.Uuid
+  expiresAt         DateTime?
+
+  textPreview       String?
+  meta              Json?
+
+  createdAt         DateTime    @default(now())
+  queuedAt          DateTime?
+  sentAt            DateTime?
+  failedAt          DateTime?
+
+  @@index([clientId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([batchId])
+  @@index([toPhone, createdAt(sort: Desc)])
+  @@unique([clientId, requestId], map: "ux_sms_messages_client_request")
+}

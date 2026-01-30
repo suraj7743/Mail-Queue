@@ -1,21 +1,26 @@
 import { Module } from '@nestjs/common';
 import { BullModule } from '@nestjs/bullmq';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 
 @Module({
   imports: [
     ConfigModule,
-    BullModule.forRoot({
-      connection: {
-        host: process.env.REDIS_HOST ?? '127.0.0.1',
-        port: Number(process.env.REDIS_PORT ?? 6379),
-        // BullMQ needs these two:
-        maxRetriesPerRequest: null,
-        enableReadyCheck: false,
-      },
+    BullModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: (config: ConfigService) => ({
+        connection: {
+          host: config.get<string>('REDIS_HOST', '127.0.0.1'),
+          port: config.get<number>('REDIS_PORT', 6379),
+          maxRetriesPerRequest: null,
+        },
+      }),
     }),
     BullModule.registerQueue({
       name: 'email_queue',
+    }),
+    BullModule.registerQueue({
+      name: 'sms_queue',
     }),
   ],
   exports: [BullModule],
