@@ -1,9 +1,8 @@
 version: '3.8'
 
 services:
-  # comment this part for now .. to run locally ..
   # app:
-  #   container_name: email-service
+  #   container_name: baato-mailer-app
   #   build:
   #     context: .
   #     dockerfile: Dockerfile
@@ -11,14 +10,11 @@ services:
   #     - '3000:3000'
   #   env_file:
   #     - .env
-  #   volumes:
-  #     - .:/usr/src/app
-  #     - /usr/src/app/node_modules
   #   depends_on:
+  #     - db
   #     - redis
   #   networks:
   #     - baato-mailer
-  #   command: yarn start:dev
 
   db:
     image: postgres:13
@@ -38,6 +34,7 @@ services:
       retries: 20
     networks:
       - baato-mailer
+
   redis:
     image: redis:7
     container_name: bullmq-redis

@@ -4,11 +4,10 @@
 // Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
+
+
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
-  moduleFormat = "cjs"
-
 }
 
 datasource db {
@@ -16,11 +15,13 @@ datasource db {
 }
 
 
+
 enum SmsStatus {
   QUEUED
   SENDING
   SENT
   FAILED
+  SUCCESS
 }
 
 enum SmsKind {
@@ -33,7 +34,7 @@ enum SmsProvider {
 }
 
 model SmsBatch {
-  id              String      @id @default(uuid()) @db.Uuid
+  id              Int       @default(autoincrement()) @id
   clientId        String
   kind            SmsKind     @default(OTP)
   purpose         String
@@ -41,6 +42,7 @@ model SmsBatch {
   requestId       String?     // idempotency from caller (optional)
   totalRecipients Int
   createdAt       DateTime    @default(now())
+  updatedAt DateTime @default(now())
 
   messages        SmsMessage[]
 
@@ -49,8 +51,8 @@ model SmsBatch {
 }
 
 model SmsMessage {
-  id                String      @id @default(uuid()) @db.Uuid  // messageId you generate
-  batchId           String?     @db.Uuid
+  id                Int       @default(autoincrement()) @id  
+  batchId           Int?     
   batch             SmsBatch?   @relation(fields: [batchId], references: [id], onDelete: SetNull)
 
   clientId          String

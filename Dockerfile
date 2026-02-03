@@ -10,8 +10,11 @@ RUN apk add --no-cache python3 make g++
 COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile
 
+COPY prisma ./prisma
+RUN npx prisma generate
 # Now copy the rest
 COPY . .
 
-EXPOSE 3000
+EXPOSE 6665
+
 CMD ["yarn", "start:dev"]

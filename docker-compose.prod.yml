@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  # app:
+  #   container_name: baato-mailer-app-prod
+  #   ports:
+  #     - '3000:3000'
+  #   # If Dockerfile doesn't build dist, this builds at container start.
+  #   command: sh -c "npx prisma migrate deploy && yarn build && yarn start:prod"
+  #   restart: unless-stopped
