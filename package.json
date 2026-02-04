@@ -12,7 +12,7 @@
     "start:dev": "nest start --watch",
     "docker:up": "docker compose up -d",
     "start:debug": "nest start --debug --watch",
-    "start:prod": "node dist/main",
+    "start:prod": "node dist/src/main",
     "prisma:dev": "npx prisma migrate dev",
     "prisma:reset": "npx prisma migrate reset",
     "prisma:deploy": "npx prisma migrate deploy",

@@ -1,292 +1,287 @@
-# Email Service - Central Email Repository
+# Baato Mailer!
 
-A centralized email templating service built with NestJS that provides email template rendering and sending capabilities with Redis-backed queue management.
+Internal SMS service built with NestJS. Provides OTP and TEXT messaging, rate limiting, Redis-backed queueing with BullMQ, and Postgres persistence via Prisma.
 
-## 🚀 Features
+## Features
 
-- **Template Management**: Centralized email template repository with validation
-- **Multi-endpoint Support**: Separate endpoints for regular emails and invoice-attached emails
-- **Queue Management**: Redis-backed email queue processing with BullMQ
-- **Template Validation**: Runtime validation of required template variables
-- **Docker Support**: Full containerization with Docker Compose
-- **TypeScript**: Full type safety and IntelliSense support
+- OTP and TEXT send APIs (single and bulk)
+- Redis-backed queue processing (BullMQ)
+- OTP verification with TTL, retry limits, and lockout
+- Postgres persistence (messages and batches) For logs
+- Client auth via `x-client-id` + `x-api-key`
+- Docker-ready dev and prod setup
 
-## 📁 Project Structure
-
-```
-EMAIL-REPO/
-├── src/
-│   ├── email/
-│   │   ├── email.controller.ts      # Email API endpoints
-│   │   ├── email.dto.ts             # Data transfer objects
-│   │   ├── email.module.ts          # Email module configuration
-│   │   ├── email.processor.ts       # Queue job processors
-│   │   ├── email.service.ts         # Core email service logic
-│   │   ├── template.schema.ts       # Template validation schemas
-│   │   ├── transport.provider.ts    # Email transport configuration
-│   │   └── validationhelper.ts     # Template validation helpers
-│   ├── queue/
-│   │   ├── app.controller.spec.ts
-│   │   ├── app.controller.ts
-│   │   ├── app.module.ts
-│   │   └── app.service.ts
-│   ├── test/
-│   └── views/
-│       └── email/
-│           ├── baato-api-guide/
-│           ├── baato-billing/
-│           ├── baato-milestone-*/
-│           ├── baato-onboarding/
-│           ├── baato-offer/
-│           ├── baato-payment-reminder/
-│           ├── baato-thanks-*/
-│           ├── baato-trust/
-│           ├── baato-verify/
-│           ├── baato-welcome/
-│           └── partials/
-├── docker-compose.yml
-├── Dockerfile
-└── package.json
-```
-
-## 🛠 Prerequisites
+## Prerequisites
 
 - Node.js >= 20
-- Yarn package manager
-- Docker & Docker Compose (for containerized setup)
-- Redis (handled by Docker Compose)
+- Yarn
+- Docker + Docker Compose (optional)
+- PostgreSQL + Redis (local or Docker)
 
-## 📦 Installation
+## 🛠️ Configuration and Setup
 
-### Local Development
+Follow these simple steps to get the project running locally using **Docker** and **Docker Compose**.
 
-1. **Clone the repository**
+### 1. Clone the Repository
 
-   ```bash
-   git clone https://github.com/baato/baato-mailer.git
-   cd email-repo
-   ```
+First, clone the repository to your local machine using git:
 
-2. **Install dependencies**
+````bash
+git clone ..
+cd baato-mailer```
+````
 
-   ```bash
-   yarn install
-   ```
+### 2. Set the .env file
 
-3. **Environment Setup**
-
-   ```bash
-   cp .env.example .env
-   # Configure your environment variables
-   ```
-
-   **Configure env variables**
-
-   ```bash
-    # Server
-    PORT=3000
-    NODE_ENV=development
-    APP_BASE_URL=https://your-domain.com
-
-    # Redis (for BullMQ)
-
-    # uncomment for docker
-    REDIS_HOST=redis
-    REDIS_PORT=6379
-
-    # Gmail OAuth2 (sender)
-    GMAIL_USER=
-    GOOGLE_CLIENT_ID=
-    GOOGLE_CLIENT_SECRET=
-    GOOGLE_REFRESH_TOKEN=
-    SENDER_NAME=
-    logoUrl=
-
-
-
-    # BullMQ Rate Limit (per minute)
-    SEND_RATE_PER_MIN=60
-
-   ```
-
-### Docker Development
-
-4. **Start all services**
-
-   ```bash
-   yarn docker:up
-   # or
-   docker compose up --build -d
-   ```
-
-5. **View logs**
-   ```bash
-   docker compose logs -f app
-   ```
-
-## 🔌 API Endpoints
-
-### 1. Send Regular Email
-
-```
-POST /api/email/send
+```bash
+cp env.example .env
 ```
 
-**Request Body:**
+### 3. Run the Service
+
+```bash
+Development :  docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+Production :   docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+```
+
+### 4. To add the service config so it could access the sms service
+
+- ##### Add that Service name in the env file (words case matters .)
+- ##### SMS_CLIENT_ID=VRS,BAATO [ add here followed by the comma- same need to be provided on making client x-api-key ]
+
+### 5. Run the script file bash into the running serivce docker container ..
+
+```bash
+docker exec -it baato-mailer-app-dev bash
+node gen-sms-api-key.js
+- Enter the same client name u defined in the env field before
+- will Generate the x-api-key [provide for the service using smsservice ]
+```
+
+The API key is derived from `SMS_MASTER_SECRET` and the `clientId`. Only client IDs listed in `SMS_CLIENT_ID` are accepted.
+
+## SMS API
+
+Base path: `/sms`
+
+### Send OTP (single or bulk)
+
+```
+
+POST /sms/otp/send
+
+```
+
+Headers:
+
+```
+
+x-client-id: VRS
+
+x-api-key: <api-key>
+
+```
+
+Body:
+
+#### Here purpose and template field matter
+
+- should be one of following enum
+
+```
+'USER_REGISTRATION',
+'LOGIN',
+'PASSWORD_RESET',
+'TRANSACTION_CONFIRMATION',
+'ACCOUNT_UPDATE',
+'NEW_DEVICE_RECOGNITION',
+'DELIVERY_VERIFICATION',
+'OTHERS',
+'DEFAULT'
+
+SIMILARLY FOR THE OTP TEMPLATE
+'USER_REGISTRATION',
+'LOGIN',
+'PASSWORD_RESET',
+'TRANSACTION_CONFIRMATION',
+'ACCOUNT_UPDATE',
+'NEW_DEVICE_RECOGNITION',
+'DELIVERY_VERIFICATION',
+'OTHERS',
+'DEFAULT',
+
+Similarly for the sms purpose and template
+'SYSTEM_ALERT',
+'MAINTENANCE_NOTICE',
+'ORDER_UPDATE',
+'PROMOTIONAL',
+'GENERAL',
+
+ FOR SmsTextTemplate
+'SYSTEM_ALERT',
+'MAINTENANCE_NOTICE',
+'ORDER_UPDATE',
+'PROMOTIONAL',
+'DEFAULT',
+
+```
+
+-
 
 ```json
 {
-  "template": "baato-welcome",
-  "to": "user@example.com",
-  "subject": "Welcome to Baato!",
-  "variables": {
-    "firstName": "John",
-    "ctaUrl": "https://app.baato.io/dashboard",
-    "ctaText": "Get Started"
+  "purpose": "LOGIN",
+  "template": "DEFAULT",
+  "otp": { "length": 4, "ttlSeconds": 300 },
+  "test": false,
+  "recipients": [{ "to": "+97798********" }, { "to": "+97798********" }]
+}
+```
+
+## Here test parameter matters .
+
+- Making test params- False will actual send the opt code to the receipents phone no .
+- Making test params - True will send the otp code in response skipping actual sending [But do save data in db log ]
+  Response (bulk):
+
+```json
+{
+"queued":  true,
+"batchId":  3,
+"total":  2,
+"results":  [
+{
+"to":  "+97798********",
+"messageId":  10,
+"otpRef":  "b7d07f37-1d66-4c3e-86fd-9f1e7055e1a1",
+"expiresAt":  "2026-02-02T12:00:00.000Z"
+}
+]
+}
+
+//for single response test false
+{
+"queued":  true,
+"to":  "+97798********",
+"messageId":  4,
+"otpRef":  "739fa9ee-f43c-48dd-82fa-64488d1d2594",
+"expiresAt":  "2026-02-04T05:22:48.802Z"
+}
+```
+
+### Verify OTP
+
+```
+
+POST /sms/otp/verify
+
+```
+
+Body:
+
+```json
+{
+  "otpRef": "b7d07f37-1d66-4c3e-86fd-9f1e7055e1a1",
+  "otp": "1234"
+}
+```
+
+Response:
+
+```json
+{ "valid": true, "reason": "OK" }
+```
+
+### Send TEXT (single or bulk)
+
+```
+POST /sms/text/send
+```
+
+Body:
+
+```json
+{
+  "purpose": "MAINTENANCE_NOTICE",
+  "template": "DEFAULT",
+  "text": "System maintenance tonight.",
+  "recipients": [{ "to": "+9779817443641" }]
+}
+```
+
+### Get Message Status
+
+```
+GET /sms/:messageId
+```
+
+Response:
+
+```json
+{
+  "found": true,
+  "messageId": 29,
+  "batchId": null,
+  "to": "+9779817443641",
+  "kind": "TEXT",
+  "purpose": "MAINTENANCE_NOTICE",
+  "template": "DEFAULT",
+  "status": "SUCCESS",
+  "createdAt": "2026-02-02T10:56:16.914Z",
+  "queuedAt": "2026-02-02T10:56:16.893Z",
+  "sentAt": "2026-02-02T10:56:16.948Z",
+  "failedAt": null,
+  "errorMessage": null
+}
+```
+
+### Get Batch Status
+
+```
+GET /sms/batches/:batchId
+```
+
+Response:
+
+```json
+{
+  "found": true,
+  "batchId": 2,
+  "total": 2,
+  "done": 2,
+  "status": "COMPLETED",
+  "purpose": "MAINTENANCE_NOTICE",
+  "template": "DEFAULT",
+  "createdAt": "2026-02-02T10:57:24.198Z",
+  "counts": {
+    "QUEUED": 0,
+    "SENDING": 0,
+    "SENT": 0,
+    "SUCCESS": 2,
+    "FAILED": 0
   }
 }
 ```
 
-### 2. Send Email with Invoice
+### Success Callbacks
+
+Used when your downstream provider reports a success delivery event.
 
 ```
-POST /api/email/send-with-invoice
+PATCH /sms/messages/:messageId/success
+PATCH /sms/batches/:batchId/success
 ```
 
-**Request Body:**
+Notes:
 
-```json
-{
-  "template": "baato-billing",
-  "to": "user@example.com",
-  "subject": "Your Monthly Invoice",
-  "variables": {
-    "firstName": "John",
-    "billingMonth": "January",
-    "billingYear": "2025",
-    "dueDate": "2025-02-15"
-  },
-  "invoice": "invoice.pdf"
-}
+- Only the owning `x-client-id` can update the message.
+- OTP messages are ignored (no success update needed).
+- TEXT messages are marked `SUCCESS`.
+
+### Queue Debug Helpers
+
 ```
+GET /sms/failed
+GET /sms/status
 
-#### Example Given in each template meta.json file for json body for given request ... feel free to check
-
-## 📧 Available Templates
-
-| Template Name                     | Category      | Required Variables                                                                                             | Invoice Required |
-| --------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------- | ---------------- |
-| `baato-welcome`                   | Onboarding    | firstName, ctaUrl, ctaText                                                                                     | ❌               |
-| `baato-verify`                    | Auth          | firstName, verifyUrl                                                                                           | ❌               |
-| `baato-onboarding`                | Onboarding    | firstName, brand, ctaUrl, ctaText, supportEmail, year                                                          | ❌               |
-| `baato-api-guide`                 | Product       | firstName, dashboardUrl, docsUrl, webAppUrl, mobileAppUrl                                                      | ❌               |
-| `baato-trust`                     | Product       | firstName, ctaUrl                                                                                              | ❌               |
-| `baato-billing`                   | Billing       | firstName, billingMonth, billingYear, dueDate                                                                  | ✅               |
-| `baato-payment-reminder`          | Billing       | firstName, billingMonth, billingYear, ctaUrl                                                                   | ❌               |
-| `baato-thanks-report`             | Contributions | firstName, brand, pointsEarned, reportType, reportLocation, ctaUrl, ctaText, supportEmail, year                | ❌               |
-| `baato-thanks-place`              | Contributions | firstName, brand, placeName, placeCategory, placeLocation, placeUrl, pointsEarned, ctaText, supportEmail, year | ❌               |
-| `baato-thanks-first-contribution` | Contributions | firstName, brand, contributionType, contributionDetail, ctaUrl, ctaText, supportEmail, year                    | ❌               |
-| `baato-milestone-25`              | Milestones    | firstName, brand, contributionsCount, showBadge, ctaUrl, ctaText, supportEmail, year                           | ❌               |
-| `baato-milestone-50`              | Milestones    | firstName, brand, contributionsCount, ctaUrl, ctaText, supportEmail, year                                      | ❌               |
-| `baato-milestone-75`              | Milestones    | firstName, brand, contributionsCount, ctaUrl, ctaText, supportEmail, year                                      | ❌               |
-| `baato-milestone-100`             | Milestones    | firstName, brand, contributionsCount, ctaUrl, ctaText, supportEmail, year                                      | ❌               |
-| `baato-offer`                     | Marketing     | firstName                                                                                                      | ❌               |
-
-## 📝 Development Scripts
-
-| Command            | Description                               |
-| ------------------ | ----------------------------------------- |
-| `yarn start:dev`   | Start in development mode with hot reload |
-| `yarn start:debug` | Start in debug mode                       |
-| `yarn start:prod`  | Start in production mode                  |
-| `yarn build`       | Build the application                     |
-| `yarn docker:up`   | Start Docker Compose services             |
-| `yarn lint`        | Run ESLint                                |
-| `yarn format`      | Format code with Prettier                 |
-
-## 🐳 Docker Configuration
-
-### Dockerfile
-
-- Based on Node.js 20 Alpine
-- Includes build tools for native dependencies
-- Optimized layer caching
-- Development-ready with volume mounts
-
-### Docker Compose Services
-
-- **app**: Main application container
-- **redis**: Redis server for queue management
-
-## 🔧 Adding New Templates
-
-1. **Create template files**
-
-   ```
-   src/views/email/your-template/
-   ├── body.hbs          # Email body template
-   ├── meta.json         # Template metadata
-   └── subject.hbs       # Email subject template
-   ```
-
-2. **Update template schema**
-
-   ```typescript
-   // src/email/template.schema.ts
-   export const TEMPLATE_REQUIREMENTS: Record<string, TemplateRule> = {
-     'your-template': {
-       required: ['firstName', 'customField'],
-       needsInvoice: false, // or true if PDF attachment required
-     },
-     // ... existing templates
-   };
-   ```
-
-3. **Test the template**
-   ```bash
-   curl -X POST http://localhost:3000/api/email/send \
-     -H "Content-Type: application/json" \
-     -d '{
-       "template": "your-template",
-       "to": "test@example.com",
-       "subject": "Test Subject",
-       "variables": {
-         "firstName": "Test",
-         "customField": "value"
-       }
-     }'
-   ```
-
-## 🚨 Error Handling
-
-The service includes comprehensive error handling for:
-
-- Missing required template variables
-- Invalid template names
-- Email delivery failures
-- Queue processing errors
-- File attachment validation
-
-## 📊 Monitoring
-
-- Queue status monitoring via BullMQ Dashboard (if enabled)
-- Application logs via Docker Compose
-- Email delivery status tracking
-- Template validation logging
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 🔗 Related Services
-
-- [Baato API Documentation](https://docs.baato.io)
-- [Baato Dashboard](https://app.baato.io)
-- [Baato Mobile App](https://play.google.com/store/apps/details?id=io.baato.mobile)
-
----
-
-For questions or support, please contact the development team or create an issue in this repository.
+```

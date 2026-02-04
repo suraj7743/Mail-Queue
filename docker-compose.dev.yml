@@ -1,11 +1,9 @@
 version: '3.8'
 
 services:
-  # app:
-  #   container_name: baato-mailer-dev-app
-  #   ports:
-  #     - '3000:3000'
-  #   volumes:
-  #     - .:/usr/src/app
-  #     - /usr/src/app/node_modules
-  #   command: yarn start:dev
+  app:
+    container_name: baato-mailer-dev-app
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    command: sh -c "npx prisma generate && npx prisma migrate dev && yarn start:dev"

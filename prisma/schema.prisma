@@ -42,8 +42,7 @@ model SmsBatch {
   requestId       String?     // idempotency from caller (optional)
   totalRecipients Int
   createdAt       DateTime    @default(now())
-  updatedAt DateTime @default(now())
-
+  updatedAt DateTime @updatedAt
   messages        SmsMessage[]
 
   @@index([clientId, createdAt(sort: Desc)])
@@ -79,6 +78,8 @@ model SmsMessage {
   queuedAt          DateTime?
   sentAt            DateTime?
   failedAt          DateTime?
+  updatedAt DateTime @updatedAt
+
 
   @@index([clientId, createdAt(sort: Desc)])
   @@index([status, createdAt(sort: Desc)])

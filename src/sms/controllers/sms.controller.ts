@@ -125,6 +125,15 @@ export class SmsController {
     return this.sms.verifyOtp(cid, dto);
   }
 
+  @Get('failed')
+  async failed() {
+    return await this.sms.getFailedJobsOfQueue();
+  }
+  @Get('status')
+  async status() {
+    return await this.sms.getStatusCountsOfQueue();
+  }
+
   @Get(':messageId')
   @ApiOperation({ summary: 'get single sms status ' })
   @ApiHeader({ name: 'x-client-id', required: true })
@@ -151,7 +160,7 @@ export class SmsController {
     },
   })
   getMessage(
-    @Param('messageId') messageId: number,
+    @Param('messageId', ParseIntPipe) messageId: number,
     @Headers('x-api-key') apiKey: string,
     @Headers('x-client-id') clientId: string,
   ) {
@@ -194,11 +203,6 @@ export class SmsController {
     return this.sms.getBatchStatus(cid, batchId);
   }
 
-  @Get('failed')
-  async failed() {
-    return await this.sms.getFailedJobsOfQueue();
-  }
-
   @Patch('/:messageId/success')
   @ApiOperation({ summary: 'Update MessageId status success' })
   @ApiHeader({ name: 'x-client-id', required: true })
@@ -237,10 +241,5 @@ export class SmsController {
   ) {
     const cid = this.sms.verifyClientId(apiKey, clientId);
     return this.sms.markBatchSuccess(cid, messageId);
-  }
-
-  @Get('status')
-  async status() {
-    return await this.sms.getStatusCountsOfQueue();
   }
 }

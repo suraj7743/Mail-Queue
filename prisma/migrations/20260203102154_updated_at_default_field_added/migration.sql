@@ -17,7 +17,7 @@ CREATE TABLE "SmsBatch" (
     "requestId" TEXT,
     "totalRecipients" INTEGER NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "SmsBatch_pkey" PRIMARY KEY ("id")
 );
@@ -45,7 +45,7 @@ CREATE TABLE "SmsMessage" (
     "queuedAt" TIMESTAMP(3),
     "sentAt" TIMESTAMP(3),
     "failedAt" TIMESTAMP(3),
-    "updateAt"
+    "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "SmsMessage_pkey" PRIMARY KEY ("id")
 );

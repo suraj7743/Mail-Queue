@@ -4,6 +4,8 @@ FROM node:20-alpine
 WORKDIR /usr/src/app
 
 # (Optional but helpful for native deps)
+RUN apk add --no-cache bash
+
 RUN apk add --no-cache python3 make g++
 
 # Layer caching: install deps first
@@ -15,6 +17,6 @@ RUN npx prisma generate
 # Now copy the rest
 COPY . .
 
-EXPOSE 6665
+EXPOSE 3000
 
 CMD ["yarn", "start:dev"]
